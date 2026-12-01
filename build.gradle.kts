@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "xyz.wingio"
-version = "2025"
+version = "2026"
 
 allprojects {
     repositories {

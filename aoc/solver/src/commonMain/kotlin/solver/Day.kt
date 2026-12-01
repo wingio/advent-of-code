@@ -6,6 +6,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import util.print
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.measureTimedValue
 
 fun day(day: Int, block: Day.(input: String) -> Unit): Day {
@@ -54,14 +55,14 @@ abstract class Day(
     }
 
     fun indicator() {
-        val stages = listOf("[           ]", "[=          ]", "[==         ]", "[===        ]", "[ ===       ]", "[  ===      ]", "[   ===     ]", "[    ===    ]", "[     ===   ]", "[      ===  ]", "[       === ]", "[        ===]", "[         ==]", "[          =]", "[           ]", "[          =]", "[         ==]", "[        ===]", "[       === ]", "[      ===  ]", "[     ===   ]", "[    ===    ]", "[   ===     ]", "[  ===      ]", "[ ===       ]", "[===        ]", "[==         ]", "[=          ]",)
+        val stages = listOf("[           ]", "[=          ]", "[==         ]", "[===        ]", "[ ===       ]", "[  ===      ]", "[   ===     ]", "[    ===    ]", "[     ===   ]", "[      ===  ]", "[       === ]", "[        ===]", "[         ==]", "[          =]", "[           ]", "[          =]", "[         ==]", "[        ===]", "[       === ]", "[      ===  ]", "[     ===   ]", "[    ===    ]", "[   ===     ]", "[  ===      ]", "[ ===       ]", "[===        ]", "[==         ]", "[=          ]")
         var current = 0
 
         spinnerJob = CoroutineScope(Dispatchers.Default).launch {
             while (true) {
                 print("\u001b[2K\r${stages[current % stages.size]} Solving...")
                 current++
-                delay(50)
+                delay(50.milliseconds)
             }
         }
     }

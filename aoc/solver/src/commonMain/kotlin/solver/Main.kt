@@ -12,19 +12,9 @@ import kotlinx.io.buffered
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
 import kotlinx.io.readString
-import solver.solutions.*
 
 val Days = listOf<Day>(
-    Day01,
-    Day02,
-    Day03,
-    Day04,
-    Day05,
-    Day06,
-    Day07,
-    Day08,
-    Day09,
-    Day10
+
 )
 
 fun main(args: Array<String>) {
@@ -51,7 +41,7 @@ class Main : CliktCommand() {
             println(
                 """
                     -+-=========================+-+{[ * ]}+-+=========================-+-
-                                             Advent Of Code 2025
+                                             Advent Of Code 2026
                                                    Day ${day.day.toString().padStart(2, '0')}
                     -+-------===================================================-------+-
                 """.trimIndent()

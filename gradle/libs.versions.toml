@@ -1,8 +1,8 @@
 [versions]
-clikt = "5.0.1"
-kotlin = "2.2.21"
-kotlinx-io = "0.8.2"
-kotlinx-coroutines = "1.10.2"
+clikt = "5.2.1"
+kotlin = "2.4.21"
+kotlinx-io = "0.9.3"
+kotlinx-coroutines = "1.11.0"
 
 [libraries]
 clikt = { group = "com.github.ajalt.clikt", name = "clikt", version.ref = "clikt" }

@@ -1,5 +1,5 @@
-# Advent of Code 2025
-These are my solutions to the Advent of Code 2025 challenges, entirely in Kotlin Native.
+# Advent of Code 2026
+These are my solutions to the Advent of Code 2026 challenges, entirely in Kotlin Native.
 
 ## Info
 All puzzle solutions can be found in the [solutions](/aoc/solver/src/commonMain/kotlin/solver/solutions) package.

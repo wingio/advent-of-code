@@ -12,9 +12,10 @@ import kotlinx.io.buffered
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
 import kotlinx.io.readString
+import solver.solutions.*
 
 val Days = listOf<Day>(
-
+    Day01
 )
 
 fun main(args: Array<String>) {

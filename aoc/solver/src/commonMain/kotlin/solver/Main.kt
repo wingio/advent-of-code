@@ -23,7 +23,8 @@ val Days = listOf<Day>(
     Day06,
     Day07,
     Day08,
-    Day09
+    Day09,
+    Day10
 )
 
 fun main(args: Array<String>) {

@@ -52,3 +52,25 @@ fun cRem(
 
     return result
 }
+
+fun <T> Collection<Collection<T>>.cartesianProductSeq(): Sequence<List<T>> = sequence {
+    if (isEmpty()) {
+        yield(emptyList())
+        return@sequence
+    }
+
+    val lists = this@cartesianProductSeq.toList()
+    val indices = IntArray(lists.size)
+
+    while (true) {
+        yield(lists.mapIndexed { i, list -> list.elementAt(indices[i]) })
+
+        var carry = lists.lastIndex
+        while (carry >= 0 && ++indices[carry] == lists[carry].size) {
+            indices[carry] = 0
+            carry--
+        }
+
+        if (carry < 0) break
+    }
+}

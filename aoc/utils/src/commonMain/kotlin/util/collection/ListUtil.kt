@@ -1,5 +1,7 @@
 package util.collection
 
+import util.algo.cartesianProductSeq
+
 private val numberSeparatorRx = "\\D+".toRegex()
 private val charSeparatorRx = "[\\W_]+".toRegex()
 
@@ -54,6 +56,9 @@ fun Collection<Int>.product(): Long {
     }
     return product
 }
+
+fun <T> List<T>.product(repeat: Int): Sequence<List<T>> =
+    List(repeat) { this }.cartesianProductSeq()
 
 inline fun <T> Collection<T>.productOf(block: (T) -> Int): Long {
     if (isEmpty()) return 0

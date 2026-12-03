@@ -15,14 +15,14 @@ operator fun <T> Matrix<T>.contains(point: Point): Boolean {
  * [direction] with a specified [distance]
  */
 fun <T> Grid<T>.reachFrom(origin: Point, direction: Direction, distance: Int): List<T>
-        = origin.extend(direction, distance).mapNotNull(::getOrNull)
+        = origin.extend(direction, distance).mapNotNull(::get)
 
 /**
  * Gets all points starting from the [origin] in the specified
  * [direction] with a specified [distance]
  */
 fun Grid<Char>.reachFrom(origin: Point, direction: Direction, distance: Int): String
-        = origin.extend(direction, distance).mapNotNull(::getOrNull).joinToString("")
+        = origin.extend(direction, distance).mapNotNull(::get).joinToString("")
 
 /**
  * Iterates over each point in this grid
@@ -35,7 +35,7 @@ inline fun <T> Grid<T>.forEachPoint(block: (Point) -> Unit) {
  * Iterates over each point in this grid
  */
 inline fun <T> Grid<T>.forEach(block: (Point, T) -> Unit) {
-    points.forEach { block(it, get(it)) }
+    points.forEach { block(it, getValue(it)) }
 }
 
 /**
@@ -44,7 +44,7 @@ inline fun <T> Grid<T>.forEach(block: (Point, T) -> Unit) {
  */
 inline fun <T> Grid<T>.pointOfFirst(predicate: (T) -> Boolean): Point {
     return points.first {
-        predicate(get(it))
+        predicate(getValue(it))
     }
 }
 
@@ -54,7 +54,7 @@ inline fun <T> Grid<T>.pointOfFirst(predicate: (T) -> Boolean): Point {
  */
 inline fun <T> Grid<T>.findPoint(predicate: (T) -> Boolean): Point? {
     return points.find {
-        predicate(get(it))
+        predicate(getValue(it))
     }
 }
 

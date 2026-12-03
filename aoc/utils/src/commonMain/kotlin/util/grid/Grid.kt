@@ -18,15 +18,14 @@ class Grid<T>(
         assert(matrix.isNotEmpty()) { "Grid must have at least one row" }
     }
 
-    private val data = buildMap {
-        matrix.forEachIndexed { y: Int, row -> row.forEachIndexed { x: Int, item-> set(Point(x, y), item) } }
-    }.toMutableMap()
-
     /**
      * A map containing every point in this grid and its
      * corresponding item
      */
-    val entries: Map<Point, T> get() = data
+    val entries: Map<Point, T>
+        field = buildMap {
+            matrix.forEachIndexed { y: Int, row -> row.forEachIndexed { x: Int, item -> set(Point(x, y), item) } }
+        }.toMutableMap()
 
     val rows = matrix.indices
     val cols = matrix.first().indices
@@ -35,8 +34,16 @@ class Grid<T>(
     val width = matrix.first().size
     val size = height * width
 
-    val points: Set<Point> get() = data.keys
-    val items: List<T> get() = data.values.toList()
+    val points: Set<Point> get() = entries.keys
+    val items: List<T> get() = entries.values.toList()
+
+    /**
+     * Retrieves an entity at the specified [point] or null if it is out of bounds
+     *
+     */
+    operator fun get(point: Point): T? {
+        return entries[point]
+    }
 
     /**
      * Retrieves an entity at the specified [point]
@@ -44,17 +51,9 @@ class Grid<T>(
      * @throws IndexOutOfBoundsException If the specified [point] is out
      * of the bounds of this grid
      */
-    operator fun get(point: Point): T {
+    fun getValue(point: Point): T {
         if (point !in this) throw IndexOutOfBoundsException("Point $point not within bounds of grid: ($height, $width)")
-        return data[point]!!
-    }
-
-    /**
-     * Retrieves an entity at the specified [point]
-     * or null if it is out of bounds
-     */
-    fun getOrNull(point: Point): T? {
-        return data[point]
+        return entries[point]!!
     }
 
     /**
@@ -62,7 +61,7 @@ class Grid<T>(
      * or defaults to [default] if it is out of bounds
      */
     fun getOrDefault(point: Point, default: T): T {
-        return data[point] ?: default
+        return entries[point] ?: default
     }
 
     /**
@@ -73,14 +72,14 @@ class Grid<T>(
      */
     operator fun set(point: Point, item: T) {
         if (point !in this) throw IndexOutOfBoundsException("Point $point not within bounds of grid: ($height, $width)")
-        data[point] = item
+        entries[point] = item
     }
 
     /**
      * Removes an item at the specified [point]
      */
     fun remove(point: Point): T? {
-        return data.remove(point)
+        return entries.remove(point)
     }
 
     /**
@@ -89,7 +88,7 @@ class Grid<T>(
     fun removeAll(points: Collection<Point>) {
         if (points.isEmpty()) return
         for (point in points) {
-            if (getOrNull(point) == null) continue
+            if (getValue(point) == null) continue
             remove(point)
         }
     }
@@ -103,7 +102,7 @@ class Grid<T>(
     }
 
     override fun toString(): String {
-        return data.keys.chunked(width).joinToString("\n") {
+        return entries.keys.chunked(width).joinToString("\n") {
             it.map(::get).joinToString("")
         }
     }

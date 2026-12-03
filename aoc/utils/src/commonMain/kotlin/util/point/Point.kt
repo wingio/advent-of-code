@@ -11,6 +11,10 @@ data class Point(
 
     operator fun minus(other: Direction) = Point(x - other.relativePoint.x, y - other.relativePoint.y)
 
+    operator fun plus(other: Point) = Point(x + other.x, y + other.y)
+
+    operator fun minus(other: Point) = Point(x - other.x, y - other.y)
+
     companion object {
 
         fun fromLine(line: String): Point {

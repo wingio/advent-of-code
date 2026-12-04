@@ -39,7 +39,6 @@ class Grid<T>(
 
     /**
      * Retrieves an entity at the specified [point] or null if it is out of bounds
-     *
      */
     operator fun get(point: Point): T? {
         return entries[point]

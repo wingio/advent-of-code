@@ -14,7 +14,7 @@ val Day03 = day(3) { input ->
         trees.sumOf { top ->
             trees.filter { it.x == top.x && it.y > top.y }.count { bottom ->
                 val adjacent = Point(bottom.y - top.y, 0)
-                bottom + adjacent in trees && top + adjacent in trees
+                grid[bottom + adjacent] == '#' && grid[top + adjacent] == '#'
             }
         }
     }

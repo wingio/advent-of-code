@@ -23,6 +23,26 @@ fun Point.manhattanDistance(other: Point) = abs(x - other.x) + abs(y - other.y)
 fun Point.euclideanDistance(other: Point) = sqrt((x.toFloat() - other.x).pow(2) + (y.toFloat() - other.y).pow(2))
 
 /**
+ * Get all points on a radius around [Point] at [radius]
+ *
+ * @param radius
+ */
+fun Point.manhattanRadius(radius: Int): List<Point> {
+    if (radius < 0) return emptyList()
+    if (radius == 0) return listOf(this)
+
+    return buildList(4 * radius) {
+        for (i in 0 until radius) {
+            val inv = radius - i // Inverted position
+            add(Point(x + i, y + inv))
+            add(Point(x + inv, y - i))
+            add(Point(x - i, y - inv))
+            add(Point(x - inv, y + i))
+        }
+    }
+}
+
+/**
  * Gets all the neighboring points in the [cardinal directions][Direction.CARDINALS].
  *
  * Note that any of these points may be out of bounds.

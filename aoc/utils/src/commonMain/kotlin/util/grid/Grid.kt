@@ -120,4 +120,11 @@ class Grid<T>(
 
 }
 
-fun Grid(width: Int, height: Int) = Grid(Array(height) { Array(width) { '.' } })
+fun Grid(width: Int, height: Int) = Grid(width, height) { '.' }
+inline fun <reified T> Grid(width: Int, height: Int, initializer: (Point) -> T) = Grid(
+    Array(height) { y ->
+        Array(width) { x ->
+            initializer(Point(x, y))
+        }
+    }
+)

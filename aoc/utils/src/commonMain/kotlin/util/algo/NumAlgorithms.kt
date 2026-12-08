@@ -22,6 +22,26 @@ fun extendedEuclidean(a: Long, b: Long): Triple<Long, Long, Long> {
 }
 
 /**
+ * Performs an approximate square root on an integer
+ */
+fun isqrt(n: Long): Long {
+    var x = n
+    var y = (x + n / x) / 2
+
+    while (y < x) {
+        x = y
+        y = (x + n / x) / 2
+    }
+
+    return x
+}
+
+/**
+ * Performs an approximate square root on an integer
+ */
+fun isqrt(n: Int): Int = isqrt(n.toLong()).toInt()
+
+/**
  * Chinese remainder theorem
  *
  * Finds minimum positive number such that:

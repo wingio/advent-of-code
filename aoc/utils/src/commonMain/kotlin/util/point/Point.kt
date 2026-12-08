@@ -8,17 +8,20 @@ data class Point(
 ) {
 
     operator fun plus(other: Direction) = Point(x + other.relativePoint.x, y + other.relativePoint.y)
-
     operator fun minus(other: Direction) = Point(x - other.relativePoint.x, y - other.relativePoint.y)
 
     operator fun plus(other: Point) = Point(x + other.x, y + other.y)
-
     operator fun minus(other: Point) = Point(x - other.x, y - other.y)
+
+    operator fun times(other: Int) = Point(x * other, y * other)
+    operator fun div(other: Int) = Point(x / other, y / other)
 
     companion object {
 
+        private val spaceRx = """[ _,]+""".toRegex()
+
         fun fromLine(line: String): Point {
-            val (x, y) = line.split("""\D+""".toRegex()).map { it.toInt() }
+            val (x, y) = line.split(spaceRx).map { it.toInt() }
             return Point(x, y)
         }
 

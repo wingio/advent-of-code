@@ -1,6 +1,4 @@
-package solver.solutions
-
-import solver.day
+package solutions
 
 fun String.minInstructions(): Int {
     for (l in 1..length) {
@@ -25,9 +23,14 @@ fun String.minInstructions(): Int {
     return length
 }
 
-val Day04 = day(4) { input ->
+class Day04(input: String): Day(input) {
+
     val lines = input.lines()
 
-    part1(expected = 16) { lines.sumOf { it.minInstructions() } }
-    part2(expected = 29) { lines.joinToString("").minInstructions() }
+    override val part1Expected = 16
+    override fun part1() = lines.sumOf { it.minInstructions() }
+
+    override val part2Expected = 29
+    override fun part2() = lines.joinToString("").minInstructions()
+
 }

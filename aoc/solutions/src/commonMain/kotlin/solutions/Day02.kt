@@ -1,10 +1,9 @@
-package solver.solutions
+package solutions
 
-import solver.day
+class Day02(input: String): Day(input) {
 
-val Day02 = day(2) { input ->
-    val pattern = "roygbv"
-    val distanceMap = buildMap {
+    private val pattern = "roygbv"
+    private val distanceMap = buildMap {
         pattern.forEachIndexed { i, char ->
             repeat(pattern.length) { d ->
                 put(char to pattern[(i + d + 1) % pattern.length], d + 1)
@@ -12,14 +11,16 @@ val Day02 = day(2) { input ->
         }
     }
 
-    part1(expected = 16) {
+    override val part1Expected = 16
+    override fun part1(): Int {
         var curr = 'r'
-        input.sumOf { char ->
+        return input.sumOf { char ->
             distanceMap.getValue(curr to char).also { curr = char }
         }
     }
 
-    part2(expected = 32) {
+    override val part2Expected = 32
+    override fun part2(): Int {
         val remaining = input.groupingBy { it }.eachCount().toMutableMap()
         var curr = 'r'
         var total = 0
@@ -30,6 +31,8 @@ val Day02 = day(2) { input ->
 
             if (remaining[next]!! == 1) remaining.remove(next)
             else remaining[next] = remaining[next]!! - 1
-        }; total
+        }
+        return total
     }
+
 }

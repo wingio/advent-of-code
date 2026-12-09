@@ -1,13 +1,16 @@
-package solver.solutions
+package solutions
 
-import solver.day
 import util.point.Point
 
-val Day07 = day(7) { input ->
+class Day07(input: String): Day(input) {
+
     val locations = input.lines().associate { it.split(" ").first() to it.substringAfter(' ') }
 
-    part1(expected = "10185,13797") { locations.find("SHOVEL").let { (x, y) -> "$x,$y" } }
-    part2 { /* TODO: Solve */ }
+    override val part1Expected = "10185,13797"
+    override fun part1() = locations.find("SHOVEL").let { (x, y) -> "$x,$y" }
+
+    override fun part2() = "TODO: Solve"
+
 }
 
 private fun Map<String, String>.find(name: String): Point {

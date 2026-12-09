@@ -1,34 +1,35 @@
-package solver.solutions
+package solutions
 
-import solver.day
 import util.graph.Graph
 import util.graph.GraphNode
 import util.graph.bfsWithDistance
 import util.graph.triangulate
 import util.point.Point
 
-val Day06 = day(6) { input ->
+class Day06(input: String): Day(input) {
+
     val instructions = input.lines().map { line ->
         line.split("-").let { (id, lights) ->
             id.toInt() to lights.split(",").map(String::toInt)
         }
     }
 
-    val graph = Graph<Int>()
-    val nodes = mutableMapOf<Int, GraphNode<Int>>()
+    val graph = Graph<Int>().apply {
+        val nodes = mutableMapOf<Int, GraphNode<Int>>()
+        fun nodeFor(id: Int) = nodes.getOrPut(id) { addNode(id) }
 
-    fun nodeFor(id: Int) = nodes.getOrPut(id) { graph.addNode(id) }
-
-    instructions.forEach { (light, connected) ->
-        val from = nodeFor(light)
-        connected.forEach { other ->
-            val to = nodeFor(other)
-            graph.addEdge(from, to)
-            graph.addEdge(to, from)
+        instructions.forEach { (light, connected) ->
+            val from = nodeFor(light)
+            connected.forEach { other ->
+                val to = nodeFor(other)
+                addEdge(from, to)
+                addEdge(to, from)
+            }
         }
     }
 
-    part1(expected = 6) {
+    override val part1Expected = 6
+    override fun part1(): Int {
         val depths = HashMap<Int, ArrayList<Int>>()
 
         graph.filter { it.edges.size == 2 }.forEach { corner ->
@@ -37,10 +38,11 @@ val Day06 = day(6) { input ->
             }
         }
 
-        depths.entries.first { (_, dists) -> dists.size == 4 && dists.distinct().size == 1 }.key
+        return depths.entries.first { (_, dists) -> dists.size == 4 && dists.distinct().size == 1 }.key
     }
 
-    part2(expected = "12,22") {
+    override val part2Expected = "12,22"
+    override fun part2(): String? {
         val nodesById = graph.associateBy { it.value }
 
         val coordinates = mapOf(
@@ -63,6 +65,7 @@ val Day06 = day(6) { input ->
             }
         }
 
-        graph.triangulate(knownPoints, graph.find { it.value == 2026 }!!)?.let { "${it.x},${it.y}" }
+        return graph.triangulate(knownPoints, graph.find { it.value == 2026 }!!)?.let { "${it.x},${it.y}" }
     }
+
 }

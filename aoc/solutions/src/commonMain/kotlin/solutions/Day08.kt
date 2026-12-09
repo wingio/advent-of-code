@@ -1,19 +1,23 @@
-package solver.solutions
+package solutions
 
-import solver.day
 import util.algo.isqrt
 
-val Day08 = day(8) { input ->
-    val (seed, start, length) = input.lines().let {
+class Day08(input: String): Day(input) {
+
+    val params = input.lines().let {
         Triple(
             it.first().substringAfter(' '),
-            it[1].split(": ")[1].toInt(),
+            it[1].split(": ")[1].toLong(),
             it[2].split(": ")[1].toInt(),
         )
     }
 
-    part1(expected = "dceacbed") { seed.generate(start.toLong(), length) }
-    part2(expected = "edebcaac") { seed.generate(start + 100_000_000_000_000, length) }
+    override val part1Expected = "dceacbed"
+    override fun part1() = params.first.generate(params.second, params.third)
+
+    override val part2Expected = "edebcaac"
+    override fun part2() = params.first.generate(params.second + 100_000_000_000_000, params.third)
+
 }
 
 private fun String.generate(start: Long, length: Int): String = CharArray(length) { offset ->

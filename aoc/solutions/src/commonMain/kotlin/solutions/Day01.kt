@@ -1,20 +1,23 @@
-package solver.solutions
+package solutions
 
-import solver.day
 import util.collection.product
 
-val Day01 = day(1) { input ->
+class Day01(input: String): Day(input) {
+
     val ids = input.lines().map { it.toInt() }
 
-    part1(expected = 186276) {
+    override val part1Expected = 186276
+    override fun part1() {
         ids.distinct().sortedByDescending { id -> ids.count { it == id } }
             .take(3)
             .product()
     }
 
-    part2(expected = 193050) {
+    override val part2Expected = 193050
+    override fun part2() {
         ids.distinct().sortedByDescending { id -> ids.count { it == id } }
             .takeLast(3)
             .product()
     }
+
 }

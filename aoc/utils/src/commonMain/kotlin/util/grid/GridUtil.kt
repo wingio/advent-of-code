@@ -58,6 +58,10 @@ inline fun <T> Grid<T>.findPoint(predicate: (T) -> Boolean): Point? {
     }
 }
 
+inline fun <T> Grid<T>.filterPoints(predicate: (T) -> Boolean): List<Point> {
+    return points.filter { predicate(getValue(it)) }
+}
+
 /**
  * Counts the number of items in the grid that match the given [predicate]
  */
